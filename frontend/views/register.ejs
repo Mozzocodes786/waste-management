@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p>Join SmartTrash today</p>
+
+    <form action="/user/register" method="POST">
+
+      <div class="input-group">
+        <input type="text" name="name" placeholder=" " required>
+        <label>Full Name</label>
+      </div>
+
+      <div class="input-group">
+        <input type="email" name="email" placeholder=" " required>
+        <label>Email Address</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" placeholder=" " required>
+        <label>Password</label>
+      </div>
+
+      <button type="submit" class="btn-primary full-btn">
+  Register
+</button>
+
+
+    </form>
+
+    <p style="margin-top:15px;">
+      Already have an account? <a href="/login">Login</a>
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

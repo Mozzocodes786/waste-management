@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Requests</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h3>SmartTrash</h3>
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/requests" class="active">Requests</a>
+<a href="/admin/drivers">Drivers</a>
+
+</div>
+
+
+<div class="dashboard-main">
+
+<h2>Waste Requests</h2>
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Address</th>
+<th>Type</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% requests.forEach(function(r){ %>
+
+<tr>
+<td><%= r.address %></td>
+<td><%= r.request_type %></td>
+<td><%= r.status %></td>
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

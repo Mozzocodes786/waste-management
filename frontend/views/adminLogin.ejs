@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Admin Login</h2>
+    <p>Administrator Access</p>
+
+    <form action="/admin/login" method="POST">
+
+      <div class="input-group">
+        <input type="email" name="email" placeholder=" " required>
+        <label>Email Address</label>
+      </div>
+
+      <div class="input-group">
+        <input type="password" name="password" placeholder=" " required>
+        <label>Password</label>
+      </div>
+
+     <button type="submit" class="btn-primary full-btn">
+  Login
+</button>
+
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

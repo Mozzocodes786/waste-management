@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Drivers</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h3>SmartTrash</h3>
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/requests">Requests</a>
+<a href="/admin/drivers" class="active">Drivers</a>
+
+</div>
+
+
+<div class="dashboard-main">
+
+<h2>Drivers</h2>
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% drivers.forEach(function(d){ %>
+
+<tr>
+<td><%= d.name %></td>
+<td><%= d.email %></td>
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

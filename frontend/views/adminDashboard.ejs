@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css?v=2">
+
+
+</head>
+<body>
+  
+
+<div class="dashboard">
+
+  <div class="sidebar">
+  <h3>SmartTrash</h3>
+
+  <a href="/admin/dashboard" class="active">📊 Dashboard</a>
+  <a href="/admin/requests">📦 Requests</a>
+  <a href="/admin/drivers">🚚 Drivers</a>
+  <a href="/admin/add-driver">➕ Add Driver</a>
+  <a href="/" class="logout">🚪 Logout</a>
+</div>
+
+  <div class="dashboard-main">
+
+    <div class="dashboard-header">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p>Overview of system performance</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">A</div>
+        <span>Admin</span>
+      </div>
+    </div>
+
+    <div class="cards">
+
+<div class="card stat-card users">
+<h4>Total Users</h4>
+<p><%= users %></p>
+</div>
+
+<div class="card stat-card drivers">
+<h4>Total Drivers</h4>
+<p><%= drivers %></p>
+</div>
+
+<div class="card stat-card requests">
+<h4>Total Requests</h4>
+<p><%= requests.length %></p>
+</div>
+
+<div class="card stat-card completed">
+<h4>Completed Pickups</h4>
+<p><%= completedCount %></p>
+</div>
+
+</div>
+
+   <div class="graph-card">
+
+  <h4>Requests Analytics</h4>
+
+  <canvas id="requestsChart" height="120"></canvas>
+
+</div>
+
+   <div class="table">
+  <table>
+    <thead>
+      <tr>
+        <th>Address</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Assign Driver</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% requests.forEach(function(r) { %>
+        <tr>
+          <td><%= r.address %></td>
+          <td><%= r.request_type %></td>
+          <td>
+            <% if(r.status === "pending") { %>
+              <span class="badge badge-pending">Pending</span>
+              <a href="/admin/approve/<%= r._id %>" class="btn-success">Approve</a>
+            <% } else if(r.status === "approved") { %>
+              <span class="badge badge-approved">Approved</span>
+            <% } else if(r.status === "assigned") { %>
+              <span class="badge badge-approved">Assigned</span>
+            <% } else { %>
+              <span class="badge badge-rejected">Completed</span>
+            <% } %>
+          </td>
+
+          <td>
+            <% if(r.status === "approved") { %>
+              <form action="/admin/assign-driver/<%= r._id %>" method="POST">
+                <select name="driverId" required>
+                  <option value="">Select Driver</option>
+                  <% driversList.forEach(function(d) { %>
+                    <option value="<%= d._id %>"><%= d.name %></option>
+                  <% }) %>
+                </select>
+                <button type="submit" class="btn-primary">Assign</button>
+              </form>
+            <% } else { %>
+              —
+            <% } %>
+          </td>
+
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<h3 style="margin-top:40px;">Completed Requests</h3>
+
+<div class="table">
+
+<table>
+
+<thead>
+<tr>
+<th>Address</th>
+<th>Waste Type</th>
+<th>Status</th>
+<th>yes or no</th>
+</tr>
+</thead>
+
+<tbody>
+
+<% completedRequests.forEach(function(r){ %>
+
+<tr>
+
+<td><%= r.address %></td>
+<td><%= r.request_type %></td>
+<td>
+<span class="badge badge-approved">Completed</span>
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+
+</table>
+
+</div>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById("requestsChart");
+
+new Chart(ctx, {
+  type: "bar",
+  data: {
+    labels: ["Pending", "Approved", "Assigned", "Completed"],
+    datasets: [{
+label: "Waste Requests",
+data: [
+chartData.pending,
+chartData.approved,
+chartData.assigned,
+chartData.completed
+],
+backgroundColor:[
+"#facc15",
+"#3b82f6",
+"#22c55e",
+"#10b981"
+],
+borderRadius:8
+}]
+  }
+});
+
+</script>
+</body>
+</html>

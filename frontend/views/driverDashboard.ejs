@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Driver Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>SmartTrash</h3>
+    <a href="/admin/driver-dashboard" class="active">📊 Dashboard</a>
+    <a href="/admin/driver-dashboard">📦 Assigned Requests</a>
+    <a href="/">🚪 Logout</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+
+    <div class="dashboard-header">
+      <div>
+        <h2>Driver Dashboard</h2>
+        <p>Manage assigned waste pickups</p>
+      </div>
+    </div>
+<div class="cards">
+
+<div class="card card-green">
+<h4>Assigned Requests</h4>
+<p><%= requests.length %></p>
+</div>
+
+<div class="card card-blue">
+<h4>Completed Pickups</h4>
+<p><%= completedCount %></p>
+</div>
+
+</div>
+    <!-- REQUEST TABLE -->
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Waste Type</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+       <tbody>
+
+<% requests.forEach(function(r){ %>
+
+<tr>
+
+<td><%= r.address %></td>
+
+<td><%= r.request_type %></td>
+
+<td>
+<span class="badge badge-approved">Assigned</span>
+</td>
+
+<td>
+
+<form action="/admin/complete-request/<%= r._id %>" method="POST">
+
+<button class="btn-success">Complete Pickup</button>
+
+</form>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

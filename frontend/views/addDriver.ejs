@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Driver</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<div class="sidebar">
+
+<h3>SmartTrash</h3>
+
+<a href="/admin/dashboard">Dashboard</a>
+<a href="/admin/requests">Requests</a>
+<a href="/admin/drivers">Drivers</a>
+<a href="/admin/add-driver" class="active">Add Driver</a>
+
+</div>
+
+
+<div class="dashboard-main">
+
+<h2>Add New Driver</h2>
+
+<div class="card">
+
+<form action="/admin/add-driver" method="POST">
+
+<div class="input-group">
+<label>Driver Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" name="email" required>
+</div>
+
+<button class="btn-primary">Add Driver</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

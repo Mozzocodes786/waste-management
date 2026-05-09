@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>SmartTrash</h3>
+    <a href="/user/dashboard" class="active">📊 Dashboard</a>
+    <a href="/request-form">📝 Create Request</a>
+    <a href="/user/dashboard">📦 My Requests</a>
+    <a href="/user/logout" class="logout">🚪 Logout</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+      <div>
+        <h2>User Dashboard</h2>
+        <p>Manage your waste pickup requests</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">U</div>
+        <span>User</span>
+      </div>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+      <div class="card card-blue">
+        <div class="card-icon">📦</div>
+        <h4>Total Requests</h4>
+        <p><%= requests.length %></p>
+      </div>
+
+      <div class="card card-green">
+        <div class="card-icon">✅</div>
+        <h4>Approved</h4>
+        <p>
+          <%= requests.filter(r => r.status === "approved").length %>
+        </p>
+      </div>
+
+      <div class="card card-purple">
+        <div class="card-icon">⏳</div>
+        <h4>Pending</h4>
+        <p>
+          <%= requests.filter(r => r.status === "pending").length %>
+        </p>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Type</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% requests.forEach(function(r) { %>
+            <tr>
+              <td><%= r.address %></td>
+              <td><%= r.request_type %></td>
+              <td>
+                <% if(r.status === "pending") { %>
+                  <span class="badge badge-pending">Pending</span>
+                <% } else if(r.status === "approved") { %>
+                  <span class="badge badge-approved">Approved</span>
+                <% } else { %>
+                  <span class="badge badge-rejected">Rejected</span>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

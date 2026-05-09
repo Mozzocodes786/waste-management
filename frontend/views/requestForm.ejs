@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Waste Pickup Request</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <div class="sidebar">
+    <h3>SmartTrash</h3>
+    <a href="/user/dashboard">Dashboard</a>
+    <a href="/request-form" class="active">New Request</a>
+    <a href="/user/logout">Logout</a>
+  </div>
+
+  <div class="dashboard-main">
+
+    <div class="dashboard-header">
+      <h2>Create Waste Pickup Request</h2>
+    </div>
+
+    <div class="card">
+
+      <form action="/user/create-request" method="POST">
+
+        <div class="input-group">
+          <label>Pickup Address</label>
+          <input type="text" name="address" required>
+        </div>
+
+        <div class="input-group">
+          <label>Waste Type</label>
+
+          <select name="request_type" required>
+            <option value="">Select Waste Type</option>
+            <option value="Plastic">Plastic</option>
+            <option value="Organic">Organic</option>
+            <option value="Metal">Metal</option>
+            <option value="Electronic">Electronic</option>
+          </select>
+
+        </div>
+
+        <button class="btn-primary">Submit Request</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
